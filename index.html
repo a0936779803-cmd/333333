@@ -1,0 +1,190 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+  <meta charset="UTF-8">
+  <title>皮克敏日記</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: sans-serif;
+    }
+
+    /* 上方粉紅區塊 */
+    .header {
+      background-color: #f4aab9;
+      padding: 10px 40px;
+      box-sizing: border-box;
+      display: flex;
+      flex-direction: column; /* 改為垂直排列 */
+      align-items: center;
+    }
+
+     .header-banner {
+    width: auto;
+    max-height: 150px;
+    object-fit: cover;
+    margin-right: auto;
+    margin-left: auto;
+    height: auto;
+    }
+    .header-content {
+      width: 100%;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+    }
+
+    .logo img,
+    .paw img {
+      max-height: 150px;
+      height: auto;
+    }
+
+    .nav {
+      display: flex;
+      gap: 30px;
+    }
+
+    .nav a {
+      color: white;
+      font-weight: bold;
+      text-decoration: none;
+      font-size: 22px;
+      text-shadow:
+        -1px -1px 0 #000,
+         1px -1px 0 #000,
+        -1px  1px 0 #000,
+         1px  1px 0 #000;
+    }
+
+    .main {
+      display: flex;
+      height: 74.67vh;
+      background-color: #fdf6f6;
+      box-sizing: border-box;
+      padding: 20px;
+    }
+
+    .main-left {
+      flex: 2;
+      margin-right: 20px;
+      position: relative;
+      overflow: hidden;
+      border: 2px solid #000;
+    }
+
+    .main-left img {
+      position: absolute;
+      width: 100%;
+      height: 130%;
+      object-fit: cover;
+      opacity: 0;
+      transition: opacity 1s ease-in-out;
+    }
+
+    .main-left img.active {
+      opacity: 1;
+      z-index: 1;
+    }
+
+    .main-right {
+      flex: 1;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+      overflow-y: auto;
+      padding-right: 5px;
+    }
+
+    .main-right img {
+    width: auto;
+    aspect-ratio: 3 / 2;
+    object-fit: cover;
+    border: 2px solid #000;
+    cursor: pointer;
+    }
+
+    .main-right::-webkit-scrollbar {
+      width: 8px;
+    }
+
+    .main-right::-webkit-scrollbar-thumb {
+      background-color: #ccc;
+      border-radius: 4px;
+    }
+
+    .aaa {
+      text-align: center;
+      color: #360405;
+      font-weight: bold;
+      font-size: 20pt;
+    }
+  </style>
+</head>
+<body>
+
+  <!-- 粉紅區域：標題圖片 + 導覽列 -->
+  <div class="header">
+    <!-- 標題圖片 -->
+    <img class="header-banner"  src="images/01.png" alt="標題圖">
+
+    <!-- 導覽列區塊 -->
+    <div class="header-content">
+      <div class="logo">
+       <a href="images/217198.jpg"> <img src="images/主2.png" alt="Logo"></a>
+		  <a href="images/217200.jpg"> <img src="images/果2.png" alt="Logo"></a>
+      </div>
+
+      <div class="nav">
+        <a href="index.html">首頁</a>
+        <a href="https://pikminbloom.com/">皮克敏</a>
+        <a href="images/217204.jpg">明信片</a>
+        <a href="images/217196.jpg">花苗</a>
+      </div>
+
+      <div class="paw">
+       <a href="images/217199.jpg"> <img src="images/player_Rwalk1.png" alt="貓掌"></a>
+		  <a href="images/217197.jpg">  <img src="images/果1.png" alt="貓掌"></a>
+      </div>
+    </div>
+  </div>
+
+  <!-- 主內容：主圖 + 小圖 -->
+  <div class="main">
+    <div class="main-left">
+      <img src="images/217202.jpg" class="active" alt="圖片1">
+      <img src="images/217204.jpg" alt="圖片2">
+      <img src="images/217203.jpg" alt="圖片3">
+      <img src="images/217201.jpg" alt="圖片4">
+    </div>
+
+    <div class="main-right">
+      <a href="images/215407-removebg-preview.png"><img src="images/217207.jpg" alt="小圖1"></a>
+      <a href="images/215400-removebg-preview.png"><img src="images/217205.jpg" alt="小圖2"></a>
+      <a href="images/215399-removebg-preview.png"><img src="images/217206.jpg" alt="小圖3"></a>
+    </div>
+  </div>
+
+  <!-- JS：輪播 + 點小圖切換 -->
+  <script>
+    const images = document.querySelectorAll(".main-left img");
+    const thumbs = document.querySelectorAll(".main-right img");
+    let current = 0;
+
+    setInterval(() => {
+      images[current].classList.remove("active");
+      current = (current + 1) % images.length;
+      images[current].classList.add("active");
+    }, 3000);
+
+    thumbs.forEach((thumb, index) => {
+      thumb.addEventListener("click", () => {
+        images[current].classList.remove("active");
+        current = index;
+        images[current].classList.add("active");
+      });
+    });
+  </script>
+
+</body>
+</html>
